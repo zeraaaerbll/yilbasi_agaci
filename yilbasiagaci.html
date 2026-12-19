@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Yılbaşı Ağacı</title>
+<style>
+  body { background: #413f47; color: #fff; font-family: anonymous; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; }
+  #giris { text-align: center; }
+  #giris p { font-size: 20px; margin-bottom: 12px; }
+  #giris input { font-size: 18px; padding: 8px 12px; border-radius: 6px; border: none; }
+  #giris button { font-size: 18px; padding: 8px 16px; margin-left: 8px; border-radius: 6px; border: none; background: #aed4cb; cursor: pointer; }
+  #mesaj { font-size: 28px; color: #ffd700; margin-bottom: 20px; text-shadow: 0 0 10px #ffd700; }
+  pre { font-family: monospace; font-size: 22px; line-height: 1.2; text-align: center; margin: 0; }
+
+  .yaprak { animation: yesil 2s ease-in-out infinite alternate; }
+  @keyframes yesil {
+    from { color: #0d3514; }
+    to   { color: #6b9272; }
+  }
+
+  .isik { animation: isik 1.5s ease-in-out infinite; }
+  @keyframes isik {
+    0%, 100% { color: #5f8d65; text-shadow: none; }
+    50%      { color: var(--renk); text-shadow: 0 0 8px var(--renk); }
+  }
+
+  .yildiz { color: #ffd700; animation: parla 1s ease-in-out infinite alternate; }
+  @keyframes parla {
+    from { text-shadow: 0 0 2px #ffd700; opacity: .7; }
+    to   { text-shadow: 0 0 14px #ffd700; opacity: 1; }
+  }
+
+  .govde { color: #61300e; }
+</style>
+</head>
+<body>
+
+<div id="giris">
+  <p>İsminizi giriniz</p>
+  <input type="text" id="isim" autofocus>
+  <button id="tamam">Tamam</button>
+</div>
+
+<div id="mesaj"></div>
+<pre id="agac"></pre>
+
+<script>
+  function agacCiz() {
+    const yukseklik = 9;
+    const renkler = ["#ff3b3b", "#3b9bff", "#ffd700", "#ff7bff"];
+    let cikti = `<span class="yildiz">*</span>\n`;
+
+    for (let i = 0; i < yukseklik; i++) {
+      for (let j = 0; j < 2 * i + 1; j++) {
+        const rakam = Math.random() < 0.5 ? "0" : "1";
+        const gecikme = (Math.random() * 2).toFixed(2);
+        if (Math.random() < 0.12) {
+          const renk = renkler[Math.floor(Math.random() * renkler.length)];
+          cikti += `<span class="isik" style="--renk:${renk};animation-delay:${gecikme}s">${rakam}</span>`;
+        } else {
+          cikti += `<span class="yaprak" style="animation-delay:${gecikme}s">${rakam}</span>`;
+        }
+      }
+      cikti += "\n";
+    }
+    cikti += `<span class="govde">101\n101</span>`;
+    document.getElementById("agac").innerHTML = cikti;
+  }
+
+  function baslat() {
+    const isim = document.getElementById("isim").value.trim();
+    if (!isim) return;
+    document.getElementById("giris").style.display = "none";
+    document.getElementById("mesaj").textContent = "Mutlu yıllar " + isim + " 🎄";
+    agacCiz();
+  }
+
+  document.getElementById("tamam").addEventListener("click", baslat);
+  document.getElementById("isim").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") baslat();
+  });
+</script>
+</body>
+</html
